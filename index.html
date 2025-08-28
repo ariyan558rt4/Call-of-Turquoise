@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Call of Turquoise 1 - خوش اومدید به</title>
+  <style>
+    :root {
+      --bg: #0f172a;          /* slate-900 */
+      --panel: #111827;       /* gray-900 */
+      --muted: #94a3b8;       /* slate-400 */
+      --text: #e5e7eb;        /* gray-200 */
+      --brand: #06b6d4;       /* cyan-500 */
+      --brand-2: #22d3ee;     /* cyan-400 */
+      --accent: #38bdf8;      /* sky-400 */
+      --ring: rgba(34,211,238,.35);
+      --card: #0b1220;        /* deep panel */
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0; background: radial-gradient(1000px 600px at 80% -100px, rgba(34,211,238,.1), transparent 60%),
+      radial-gradient(800px 500px at 10% -150px, rgba(56,189,248,.12), transparent 55%), var(--bg);
+      color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, "Vazirmatn", sans-serif;
+      min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto;
+    }
+    a { color: var(--brand-2); text-decoration: none }
+    a:hover { text-decoration: underline }
+    .container { width: min(1100px, 92vw); margin-inline: auto }
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(130%) blur(6px);
+      background: linear-gradient(180deg, rgba(2,6,23,.9), rgba(2,6,23,.65)); border-bottom: 1px solid rgba(148,163,184,.15);
+    }
+    .topbar { display: flex; align-items: center; gap: 14px; padding: 10px 0 6px }
+    .brand-wrap { display: flex; align-items: center; gap: 12px }
+    .brand-img { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(148,163,184,.25); object-fit: cover }
+    .title { font-size: clamp(20px, 3vw, 28px); font-weight: 800; letter-spacing: .3px; }
+    nav { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .nav-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 14px; gap: 14px }
+    .btn {
+      background: linear-gradient(180deg, rgba(17,24,39,.9), rgba(2,6,23,.9));
+      border: 1px solid rgba(148,163,184,.2); color: var(--text); padding: 10px 14px; border-radius: 14px;
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;
+      transition: transform .06s ease, border-color .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(56,189,248,.35) }
+    .btn:focus { outline: 3px solid var(--ring) }
+    .btn-link { background: transparent; border-color: transparent; padding-inline: 8px }
+    .menu { position: relative }
+    .menu-panel {
+      position: absolute; top: 110%; inset-inline-end: 0; background: var(--panel); border: 1px solid rgba(148,163,184,.2);
+      border-radius: 16px; min-width: 220px; padding: 8px; display: none; box-shadow: 0 20px 40px rgba(0,0,0,.35);
+    }
+    .menu.open .menu-panel { display: block }
+    .menu a { display: block; padding: 10px 12px; border-radius: 12px }
+    .menu a:hover { background: rgba(148,163,184,.12) }
+
+    main { padding: 24px 0 48px }
+    .card { background: linear-gradient(180deg, rgba(2,6,23,.9), rgba(2,6,23,.7)); border: 1px solid rgba(148,163,184,.18);
+      border-radius: 18px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+
+    .grid { display: grid; gap: 16px }
+    .grid.cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)) }
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)) }
+    @media (max-width: 900px) { .grid.cols-2, .grid.cols-3 { grid-template-columns: 1fr } }
+
+    .muted { color: var(--muted) }
+    .badge { font-size: 12px; padding: 4px 8px; border-radius: 999px; border: 1px solid rgba(56,189,248,.35); color: var(--brand-2) }
+
+    footer { border-top: 1px solid rgba(148,163,184,.15); padding: 16px 0; color: var(--muted); font-size: 14px }
+
+    /* Forms */
+    form { display: grid; gap: 12px }
+    input[type="text"], textarea {
+      background: #0b1220; border: 1px solid rgba(148,163,184,.25); color: var(--text);
+      border-radius: 12px; padding: 10px 12px; font: inherit; resize: vertical;
+    }
+    textarea { min-height: 110px }
+    label { font-size: 14px; color: var(--muted) }
+
+    /* Comments */
+    .comment { background: var(--card); border: 1px solid rgba(148,163,184,.18); border-radius: 16px; padding: 12px }
+    .comment .meta { display: flex; gap: 8px; align-items: baseline; color: var(--muted); font-size: 12px }
+    .empty { border: 1px dashed rgba(148,163,184,.3); border-radius: 16px; padding: 22px; text-align: center; color: var(--muted) }
+
+    .hero { display: grid; gap: 12px; align-items: center; grid-template-columns: 64px 1fr; }
+    .hero img { width: 64px; height: 64px; border-radius: 50%; border: 1px solid rgba(148,163,184,.25) }
+
+    .notice { font-size: 12px; color: var(--muted); margin-top: 6px }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand-wrap">
+          <img class="brand-img" alt="TTS Logo" src="https://yt3.googleusercontent.com/DJw-OaWB4EXabVTddPPbP7hp2e_b88-LmPCDUCFfSTWO-Wci41UeARrvl0EZi2OQUGw1oI_zcmY=s160-c-k-c0x00ffffff-no-rj" />
+          <div class="title">The Turquoise Studio</div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <nav>
+          <button class="btn" data-route="#/">خانه</button>
+          <a class="btn" href="https://www.youtube.com/@TheTurquoiseStudio_TTS" target="_blank" rel="noopener">کانال یوتیوب</a>
+          <button class="btn" data-route="#/attachments">اتچمنت‌ها</button>
+          <button class="btn" data-route="#/news">اخبار</button>
+          <button class="btn" data-route="#/comment">نظر دادن</button>
+          <div class="menu" id="othersMenu">
+            <button class="btn btn-link" aria-haspopup="menu" aria-expanded="false">بقیه سایت‌ها ▾</button>
+            <div class="menu-panel" role="menu">
+              <a href="https://ariyan558rt4.github.io/realttssite/" target="_blank" rel="noopener">سایت یک</a>
+              <a href="https://ariyan558rt4.github.io/TheTurquoiseStudioV2/" target="_blank" rel="noopener">سایت دو</a>
+            </div>
+          </div>
+        </nav>
+        <span class="badge">نسخه ی اول </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <!-- Content injected by router -->
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div>ساخته شده توسط <strong>TTS</strong></div>
+      <div class="muted">© <span id="year"></span> The Turquoise Studio</div>
+    </div>
+  </footer>
+
+  <script>
+    // ======= Simple Hash Router =======
+    const app = document.getElementById('app');
+    const routes = {
+      '/': renderHome,
+      '/attachments': renderAttachments,
+      '/comment': renderComment,
+      '/news': renderNews,
+    };
+    function router() {
+      const hash = location.hash.replace('#','') || '/';
+      const render = routes[hash] || renderNotFound;
+      render();
+      bindNavActive();
+    }
+    window.addEventListener('hashchange', router);
+    window.addEventListener('DOMContentLoaded', () => {
+      router();
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+
+    // ======= Dropdown Menu (Others) =======
+    const othersMenu = document.getElementById('othersMenu');
+    othersMenu.querySelector('button').addEventListener('click', () => {
+      othersMenu.classList.toggle('open');
+      othersMenu.querySelector('button').setAttribute('aria-expanded', othersMenu.classList.contains('open'));
+    });
+    document.addEventListener('click', (e) => {
+      if (!othersMenu.contains(e.target)) othersMenu.classList.remove('open');
+    });
+
+    // ======= Nav buttons (client routing) =======
+    document.querySelectorAll('[data-route]').forEach(el => {
+      el.addEventListener('click', () => location.hash = el.getAttribute('data-route'))
+    });
+
+    function bindNavActive() {
+      const current = '#' + (location.hash.replace('#','') || '/');
+      document.querySelectorAll('[data-route]').forEach(btn => {
+        const active = btn.getAttribute('data-route') === current;
+        btn.style.borderColor = active ? 'rgba(56,189,248,.55)' : 'rgba(148,163,184,.2)';
+      });
+    }
+
+    // ======= Tiny "DB" using localStorage =======
+    const DB_KEY = 'tts_comments_v2';
+    function loadComments() {
+      try { return JSON.parse(localStorage.getItem(DB_KEY)) || []; } catch { return [] }
+    }
+    function saveComment(name, text) {
+      const comments = loadComments();
+      comments.unshift({ id: crypto.randomUUID(), name: name?.trim() || 'مهمان', text: text.trim(), ts: Date.now() });
+      localStorage.setItem(DB_KEY, JSON.stringify(comments));
+    }
+
+    // ======= Views =======
+    function renderHome() {
+      const comments = loadComments();
+      app.innerHTML = `
+        <section class="card hero">
+          <img alt="TTS Avatar" src="https://yt3.googleusercontent.com/DJw-OaWB4EXabVTddPPbP7hp2e_b88-LmPCDUCFfSTWO-Wci41UeARrvl0EZi2OQUGw1oI_zcmY=s160-c-k-c0x00ffffff-no-rj" />
+          <div>
+            <h1 style="margin:0 0 6px">خوش آمدید به <span style="color:var(--brand-2)"</span>سایت اخبار و اتچمنت های کالاف</h1>
+            <div class="muted">اینجا نسخه‌ی اول سایت آزمایشی TTS است. نظر بدهید، اتچمنت‌ها را ببینید و آخرین اخبار سیزن را دنبال کنید.</div>
+            <div class="notice">⚠️ این نسخه بدون سرور است؛ نظرها روی مرورگر شما ذخیره می‌شود. برای نمایش به همه کاربران به سرور نیاز داریم.</div>
+          </div>
+        </section>
+
+        <section class="grid cols-2" style="margin-top:16px">
+          <div class="card">
+            <h2 style="margin-top:0">آخرین نظرها</h2>
+            <div id="commentsList">
+              ${comments.length ? comments.map(renderCommentCard).join('') : `<div class='empty'>هنوز نظری ثبت نشده. از بخش «نظر دادن» شروع کنید.</div>`}
+            </div>
+          </div>
+          <div class="card">
+            <h2 style="margin-top:0">می‌خوای سریع نظر بدی؟</h2>
+            <form id="quickForm">
+              <label>نام (اختیاری)</label>
+              <input type="text" name="name" placeholder="نام شما" />
+              <label>نظر</label>
+              <textarea name="text" placeholder="نظر شما..." required></textarea>
+              <button class="btn" type="submit">ثبت نظر</button>
+            </form>
+          </div>
+        </section>
+      `;
+      document.getElementById('quickForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const text = (fd.get('text')||'').toString();
+        if (!text.trim()) return;
+        saveComment(fd.get('name'), text);
+        router();
+      });
+    }
+
+    function renderAttachments() {
+      // 5 sample attachments for a weapon loadout (illustrative only)
+      const attachments = [
+        { name: 'اسکوپ 4x', type: 'Optic', effect: '+ دقت در برد متوسط' },
+        { name: 'صداخفه‌کن (Suppressor)', type: 'Muzzle', effect: '- صدای شلیک / + کنترل پس‌زنی' },
+        { name: 'خشاب افزایش‌یافته', type: 'Magazine', effect: '+ ظرفیت مهمات' },
+        { name: 'گریپ تاکتیکال', type: 'Underbarrel', effect: '+ ثبات / - پراکندگی' },
+        { name: 'قنداق سبک', type: 'Stock', effect: '+ سرعت نشانه‌روی' },
+      ];
+
+      app.innerHTML = `
+        <section class="card">
+          <h2 style="margin-top:0">اتچمنت‌ها</h2>
+          <div class="muted" style="margin-bottom:10px">نمونه‌ی تصویری سلاح با اتچمنت‌های پیشنهادی (نمای شماتیک).</div>
+          <div class="grid cols-2" style="align-items:center">
+            <div class="card" style="background: radial-gradient(500px 300px at 30% 10%, rgba(56,189,248,.08), transparent), var(--card);">
+              ${renderGunSVG()}
+            </div>
+            <div class="grid">
+              ${attachments.map(a => `
+                <div class="comment">
+                  <div class="meta"><strong>${a.name}</strong><span>•</span><span>${a.type}</span></div>
+                  <div>${a.effect}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderComment() {
+      app.innerHTML = `
+        <section class="card">
+          <h2 style="margin-top:0">نظر دادن</h2>
+          <form id="commentForm">
+            <label for="name">نام (اختیاری)</label>
+            <input id="name" name="name" type="text" placeholder="نام شما" />
+            <label for="text">نظر شما</label>
+            <textarea id="text" name="text" placeholder="نظر خود را بنویسید..." required></textarea>
+            <button class="btn" type="submit">ثبت و نمایش برای همه (لوکال)</button>
+            <div class="notice">⚠️ فعلاً داده‌ها در دستگاه شما ذخیره می‌شود. برای انتشار عمومی باید سرور اضافه کنیم.</div>
+          </form>
+        </section>
+      `;
+      document.getElementById('commentForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const text = (fd.get('text')||'').toString();
+        if (!text.trim()) return;
+        saveComment(fd.get('name'), text);
+        location.hash = '#/';
+      });
+    }
+
+    function renderNews() {
+      const items = getSeasonNews();
+      app.innerHTML = `
+        <section class="card">
+          <h2 style="margin-top:0">جدیدترین اخبار سیزن</h2>
+          <div class="grid">
+            ${items.length ? items.map(renderNewsCard).join('') : `<div class='empty'>خبری ثبت نشده.</div>`}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderNotFound() {
+      app.innerHTML = `<div class="empty">صفحه پیدا نشد.</div>`
+    }
+
+    // ======= Render Helpers =======
+    function renderCommentCard(c){
+      const d = new Date(c.ts);
+      const date = d.toLocaleString('fa-IR');
+      return `<div class="comment">
+        <div class="meta"><strong>${escapeHTML(c.name)}</strong><span>•</span><span>${date}</span></div>
+        <div style="margin-top:6px; white-space: pre-wrap">${linkify(escapeHTML(c.text))}</div>
+      </div>`
+    }
+
+    function renderNewsCard(n){
+      return `<div class="comment">
+        <div class="meta"><strong>${escapeHTML(n.title)}</strong><span>•</span><span>${n.date}</span></div>
+        <div style="margin-top:6px">${escapeHTML(n.summary)}</div>
+        ${n.link ? `<div style="margin-top:8px"><a href="${n.link}" target="_blank" rel="noopener">مشاهده منبع</a></div>` : ''}
+      </div>`
+    }
+
+    function renderGunSVG(){
+      // Simple stylized rifle silhouette with attachment markers
+      return `
+      <svg width="100%" viewBox="0 0 640 200" aria-label="سلاح شماتیک" role="img">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0ea5e9" stop-opacity=".5" />
+            <stop offset="100%" stop-color="#22d3ee" stop-opacity=".2" />
+          </linearGradient>
+        </defs>
+        <rect x="20" y="85" width="380" height="18" rx="4" fill="url(#g)" stroke="rgba(148,163,184,.4)" />
+        <rect x="120" y="70" width="90" height="12" rx="3" fill="rgba(56,189,248,.5)" />
+        <rect x="160" y="103" width="40" height="22" rx="3" fill="rgba(56,189,248,.35)" />
+        <rect x="200" y="70" width="70" height="10" rx="3" fill="rgba(34,211,238,.4)" />
+        <rect x="400" y="80" width="40" height="40" rx="6" fill="rgba(56,189,248,.3)" />
+        <rect x="440" y="100" width="60" height="12" rx="3" fill="rgba(56,189,248,.3)" />
+        <rect x="500" y="92" width="90" height="8" rx="4" fill="rgba(148,163,184,.35)" />
+        <rect x="260" y="120" width="18" height="50" rx="4" fill="rgba(148,163,184,.45)" />
+        <circle cx="100" cy="94" r="5" fill="#22d3ee" />
+        <circle cx="235" cy="74" r="5" fill="#22d3ee" />
+        <circle cx="450" cy="86" r="5" fill="#22d3ee" />
+        <circle cx="470" cy="106" r="5" fill="#22d3ee" />
+        <circle cx="520" cy="100" r="5" fill="#22d3ee" />
+        <g font-size="12" fill="#e5e7eb">
+          <text x="88" y="60">اسکوپ 4x</text>
+          <text x="212" y="55">صداخفه‌کن</text>
+          <text x="435" y="70">گریپ تاکتیکال</text>
+          <text x="458" y="130">قنداق سبک</text>
+          <text x="508" y="86">خشاب افزایش‌یافته</text>
+        </g>
+      </svg>`
+    }
+
+    function getSeasonNews(){
+      // Placeholder news list — update manually as needed
+      return [
+        { title: 'به‌روزرسانی سیزن جدید منتشر شد', date: new Date().toLocaleDateString('fa-IR'), summary: 'تعادل سلاح‌ها، مودهای تازه و فیکس باگ‌ها اعمال شد.', link: '' },
+        { title: 'ایونت آخر هفته فعال شد', date: new Date(Date.now()-86400000).toLocaleDateString('fa-IR'), summary: 'XP دوبرابر و چالش‌های ویژه در دسترس است.', link: '' },
+      ];
+    }
+
+    // ======= Utils =======
+    function escapeHTML(str){
+      return str.replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[s]))
+    }
+    function linkify(str){
+      return str.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener">$1<\/a>');
+    }
+  </script>
+</body>
+</html>
